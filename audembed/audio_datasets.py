@@ -116,8 +116,8 @@ class AudioSetDataset(DatasetWrapper):
     """
     Dataset adapter for AudioSet dataset
     """
-    def __init__(self, chunk_duration=5.0, device="cuda"):
-        self.dataset = load_dataset("agkphysics/AudioSet", "balanced", streaming=False, split="train")
+    def __init__(self, chunk_duration=5.0, device="cuda", cache_path=None):
+        self.dataset = load_dataset("agkphysics/AudioSet", "balanced", streaming=False, split="train", cache_dir=cache_path)
         self.dataset = self.dataset.cast_column("audio", Audio(decode=False))
         self.chunk_duration = chunk_duration
         self.fs = 44100

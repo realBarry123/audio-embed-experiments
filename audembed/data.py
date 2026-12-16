@@ -42,7 +42,7 @@ def plot_latent(x, title=None):
     """
     x = torch.as_tensor(x, dtype=torch.float32)
     if x.dim() != 2:
-        raise ValueError(f"plot_states expects input of shape (t, d), got {tuple(x.shape)}")
+        raise ValueError(f"plot_latent expects input of shape (t, d), got {tuple(x.shape)}")
     
     fig = plt.figure()
     timesteps = torch.arange(x.shape[0], dtype=torch.float32)

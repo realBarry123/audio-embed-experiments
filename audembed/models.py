@@ -50,7 +50,7 @@ class LinearProbe(nn.Module):
 from diffusers import AutoencoderOobleck
 
 class VAEWrapper(nn.Module):
-    def __init__(self, cache_path, device):
+    def __init__(self, cache_path=None, device=None):
         super().__init__()
         self.model = AutoencoderOobleck.from_pretrained(
             "stabilityai/stable-audio-open-1.0",
